@@ -13,7 +13,15 @@ func _process(_delta: float) -> void:
 
 func _on_pressed() -> void:
 	match name:
-		"Attack1": print("1")
-		"Attack2": print("2")
-		"Attack3": print("3")
-		"Attack4": print("4")
+		"Attack1": RunAttack(Globals.Attack1)
+		"Attack2": RunAttack(Globals.Attack2)
+		"Attack3": RunAttack(Globals.Attack3)
+		"Attack4": RunAttack(Globals.Attack4)
+
+func RunAttack(AttName:String):
+	var Attack = Globals.AttackTable.get(AttName)
+	var AttChance = randi_range(0,100)
+	if AttChance <= Attack[1]:
+		print("Player used ",AttName,". did ",Attack[0], " damage")
+	else:
+		print("missed")
