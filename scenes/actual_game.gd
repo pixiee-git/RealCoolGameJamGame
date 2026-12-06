@@ -2,21 +2,70 @@ extends Node2D
 class_name round
 @export_file("*.scn") var Fight
 var InFight = false
+var EneHp = 100
+var InCooldown = false
+var FightScreen:Control
+var Enemy = "Basic"
+var PlrExp = 0
+var PlrLvl = 1
+var PlrExpGoal = (PlrLvl+1)*100
+@onready var miss_cooldown: Timer = $MissCoolDown
+@onready var LvlLabel: Label = $PanelContainer/MarginContainer/HBoxContainer/Label
+@onready var progress_bar: ProgressBar = $PanelContainer/MarginContainer/HBoxContainer/ProgressBar
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
+func _process(_delta: float) -> void:
+	if InFight == true:
+		InCooldown = !miss_cooldown.is_stopped()
+	if EneHp <= 0:
+		var EneData = Globals.EnemyTable.get(Enemy)
+		PlrExp += roundi(EneData[1]*50)/randf_range(2.0,2.99)
+		FightScreen.queue_free()
+		InFight = false
+		EneHp = 999
+		print(PlrExp)
+	if PlrExp >= PlrExpGoal:
+		PlrExp = 0
+		PlrLvl += 1
+		PlrExpGoal = (PlrLvl+1)*100
+		print(PlrLvl)
+	LvlLabel.text = "Lvl: "+ str(PlrLvl)
+	progress_bar.max_value = PlrExpGoal
+	progress_bar.value = PlrExp
 
 func _on_character_body_2d_enemy_encounter() -> void:
+	Enemy = "Basic"
+	var EneData = Globals.EnemyTable.get(Enemy)
+	EneHp = EneData[0]
 	add_child(load(Fight).instantiate())
-	var FightScreen:Control = $FightScreen
+	FightScreen = $FightScreen
 	FightScreen.position = Vector2(80,72)
 	InFight = true
+	
+func RunAttack(AttName:String):
+	if InCooldown == false:
+		var Attack = Globals.AttackTable.get(AttName)
+		var AttChance = randi_range(0,100)
+		if AttChance <= Attack[1]:
+			#print("Player used ",AttName,". did ",Attack[0], " damage")
+			var CritChance = randi_range(0,20)
+			if CritChance != 20:
+				EneHp -= Attack[0]
+				print("Player used ",AttName,". did ",Attack[0], " damage")
+				FightScreen.AttackFeedback(Attack[0],false,Attack[2])
+			else:
+				EneHp -= Attack[0]*2
+				print("Player used a crit ",AttName,". did ",Attack[0]*2, " damage")
+				FightScreen.AttackFeedback(Attack[0]*2,true,Attack[2])
+		else:
+			miss_cooldown.start()
+	else:
+		print("in cooldown")
 
 
 func _on_timer_timeout() -> void:

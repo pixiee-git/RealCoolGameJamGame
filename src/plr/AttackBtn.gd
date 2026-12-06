@@ -1,4 +1,6 @@
 extends Button
+@onready var round: round = $"../../../../../.."
+
 
 
 # Called when the node enters the scene tree for the first time.
@@ -13,15 +15,7 @@ func _process(_delta: float) -> void:
 
 func _on_pressed() -> void:
 	match name:
-		"Attack1": RunAttack(Globals.Attack1)
-		"Attack2": RunAttack(Globals.Attack2)
-		"Attack3": RunAttack(Globals.Attack3)
-		"Attack4": RunAttack(Globals.Attack4)
-
-func RunAttack(AttName:String):
-	var Attack = Globals.AttackTable.get(AttName)
-	var AttChance = randi_range(0,100)
-	if AttChance <= Attack[1]:
-		print("Player used ",AttName,". did ",Attack[0], " damage")
-	else:
-		print("missed")
+		"Attack1": round.RunAttack(Globals.Attack1)
+		"Attack2": round.RunAttack(Globals.Attack2)
+		"Attack3": round.RunAttack(Globals.Attack3)
+		"Attack4": round.RunAttack(Globals.Attack4)
