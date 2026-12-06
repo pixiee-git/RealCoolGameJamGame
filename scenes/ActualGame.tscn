@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://llfbv0tij5bd" path="res://assets/Tileset.png" id="1_x65ll"]
 [ext_resource type="PackedScene" uid="uid://dkfb4ttawlorr" path="res://scenes/plr.tscn" id="2_5g2wo"]
 [ext_resource type="FontFile" uid="uid://buolys5558pcj" path="res://assets/Axolotl.ttf" id="4_88e4j"]
+[ext_resource type="Texture2D" uid="uid://pt45q6iy4qbe" path="res://assets/ditherTrans.png" id="5_srg8v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gaup3"]
 texture = ExtResource("1_x65ll")
@@ -17,9 +18,15 @@ sources/0 = SubResource("TileSetAtlasSource_gaup3")
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m7vrq"]
 bg_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m7vrq"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_46eej"]
+texture = ExtResource("5_srg8v")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6yew6"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ste5"]
 bg_color = Color(1, 1, 1, 1)
 
 [node name="Round" type="Node2D" unique_id=196062809]
@@ -27,7 +34,7 @@ script = ExtResource("1_gohed")
 Fight = "uid://b4meatasmymar"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=888882781]
-tile_map_data = PackedByteArray("AAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_m7vrq")
 
 [node name="CharacterBody2D" parent="." unique_id=1247418777 instance=ExtResource("2_5g2wo")]
@@ -76,7 +83,7 @@ custom_maximum_size = Vector2(-1, 8)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_styles/background = SubResource("StyleBoxEmpty_m7vrq")
+theme_override_styles/background = SubResource("StyleBoxTexture_46eej")
 theme_override_styles/fill = SubResource("StyleBoxFlat_6yew6")
 value = 50.0
 show_percentage = false
@@ -84,6 +91,38 @@ show_percentage = false
 [node name="MissCoolDown" type="Timer" parent="." unique_id=290880950]
 wait_time = 0.2
 one_shot = true
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=737728921]
+offset_right = 160.0
+offset_bottom = 16.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_m7vrq")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer2" unique_id=1442026361]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 0
+
+[node name="TimeProgress" type="ProgressBar" parent="PanelContainer2/MarginContainer" unique_id=873242730]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxTexture_46eej")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8ste5")
+value = 37.25
+show_percentage = false
+
+[node name="Label" type="Label" parent="." unique_id=7797174]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 58.0
+offset_top = -4.0
+offset_right = 100.0
+offset_bottom = 9.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_88e4j")
+text = "Time left"
 
 [connection signal="EnemyEncounter" from="CharacterBody2D" to="." method="_on_character_body_2d_enemy_encounter"]
 [connection signal="timeout" from="CharacterBody2D/EncounterTimer" to="CharacterBody2D" method="_on_encounter_timer_timeout"]

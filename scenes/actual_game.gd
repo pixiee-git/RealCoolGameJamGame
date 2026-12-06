@@ -12,14 +12,17 @@ var PlrExpGoal = (PlrLvl+1)*100
 @onready var miss_cooldown: Timer = $MissCoolDown
 @onready var LvlLabel: Label = $PanelContainer/MarginContainer/HBoxContainer/Label
 @onready var progress_bar: ProgressBar = $PanelContainer/MarginContainer/HBoxContainer/ProgressBar
+@onready var time_progress: ProgressBar = $PanelContainer2/MarginContainer/TimeProgress
+@onready var timer: Timer = $Timer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	time_progress.max_value = timer.wait_time
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	time_progress.value = timer.time_left
 	if InFight == true:
 		InCooldown = !miss_cooldown.is_stopped()
 	if EneHp <= 0:
@@ -29,11 +32,14 @@ func _process(_delta: float) -> void:
 		InFight = false
 		EneHp = 999
 		print(PlrExp)
+		timer.start(timer.time_left+1.5)
+		
 	if PlrExp >= PlrExpGoal:
-		PlrExp = 0
+		PlrExp = PlrExp - PlrExpGoal
 		PlrLvl += 1
 		PlrExpGoal = (PlrLvl+1)*100
 		print(PlrLvl)
+		
 	LvlLabel.text = "Lvl: "+ str(PlrLvl)
 	progress_bar.max_value = PlrExpGoal
 	progress_bar.value = PlrExp
