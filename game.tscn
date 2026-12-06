@@ -1,7 +1,25 @@
 [gd_scene format=3 uid="uid://c5m1r126s82tu"]
 
 [ext_resource type="PackedScene" uid="uid://dvoggf0dv7ycg" path="res://scenes/ActualGame.tscn" id="1_80nbo"]
+[ext_resource type="Shader" uid="uid://dh0mlwtmwxhpd" path="res://Tint.gdshader" id="2_e2o6t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m7vrq"]
+shader = ExtResource("2_e2o6t")
+shader_parameter/TintCol1 = Color(0.6039216, 0.61960787, 0.24705882, 1)
+shader_parameter/TintCol2 = Color(0.28627452, 0.41960785, 0.13333334, 1)
+shader_parameter/TintCol3 = Color(0.05490196, 0.27058825, 0.043137256, 1)
+shader_parameter/TintCol4 = Color(0.105882354, 0.16470589, 0.03529412, 1)
+shader_parameter/RefCol1 = Color(1, 1, 1, 1)
+shader_parameter/RefCol2 = Color(0.4509804, 0.4509804, 0.4509804, 1)
+shader_parameter/RefCol3 = Color(0.25882354, 0.25882354, 0.25882354, 1)
+shader_parameter/RefCol4 = Color(0, 0, 0, 1)
 
 [node name="Game" type="Node2D" unique_id=225212451]
 
 [node name="Round" parent="." unique_id=196062809 instance=ExtResource("1_80nbo")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=820390050]
+material = SubResource("ShaderMaterial_m7vrq")
+offset_right = 160.0
+offset_bottom = 144.0
+mouse_filter = 2
