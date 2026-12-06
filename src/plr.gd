@@ -2,7 +2,7 @@ extends CharacterBody2D
 var spd = 60
 var RunSpd = 120
 var moving = false
-@onready var encounter_timer: Timer = $"../EncounterTimer"
+@onready var encounter_timer: Timer = $EncounterTimer
 @onready var round: round = $".."
 
 signal EnemyEncounter

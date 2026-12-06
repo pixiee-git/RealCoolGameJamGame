@@ -17,3 +17,7 @@ func _on_character_body_2d_enemy_encounter() -> void:
 	var FightScreen:Control = $FightScreen
 	FightScreen.position = Vector2(80,72)
 	InFight = true
+
+
+func _on_timer_timeout() -> void:
+	print("END")
