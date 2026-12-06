@@ -1,0 +1,31 @@
+[gd_scene format=4 uid="uid://dvoggf0dv7ycg"]
+
+[ext_resource type="Script" uid="uid://dyw0gqvfh1rdr" path="res://scenes/actual_game.gd" id="1_gohed"]
+[ext_resource type="Texture2D" uid="uid://llfbv0tij5bd" path="res://assets/Tileset.png" id="1_x65ll"]
+[ext_resource type="PackedScene" uid="uid://dkfb4ttawlorr" path="res://scenes/plr.tscn" id="2_5g2wo"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gaup3"]
+texture = ExtResource("1_x65ll")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_m7vrq"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_gaup3")
+
+[node name="Round" type="Node2D" unique_id=196062809]
+script = ExtResource("1_gohed")
+Fight = "uid://b4meatasmymar"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=888882781]
+tile_map_data = PackedByteArray("AAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_m7vrq")
+
+[node name="CharacterBody2D" parent="." unique_id=1247418777 instance=ExtResource("2_5g2wo")]
+position = Vector2(72, 69)
+
+[node name="EncounterTimer" type="Timer" parent="." unique_id=1084463604]
+wait_time = 0.2
+
+[connection signal="EnemyEncounter" from="CharacterBody2D" to="." method="_on_character_body_2d_enemy_encounter"]
+[connection signal="timeout" from="EncounterTimer" to="CharacterBody2D" method="_on_encounter_timer_timeout"]
