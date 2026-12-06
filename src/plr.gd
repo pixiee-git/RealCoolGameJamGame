@@ -29,15 +29,12 @@ func _process(_delta: float) -> void:
 		moving = true
 		
 
-	if moving == true:
-		if encounter_timer.is_stopped() == true:
-			encounter_timer.start()
-	else:
-		encounter_timer.stop()
+	encounter_timer.paused = !moving
 	move_and_slide()
 
 
 func _on_encounter_timer_timeout() -> void:
-	var EneChance = randi_range(0,5)
-	if EneChance == 5:
+	#print('ran')
+	var EneChance = randi_range(0,3)
+	if EneChance == 3:
 		EnemyEncounter.emit()
