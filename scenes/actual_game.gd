@@ -32,7 +32,7 @@ func _process(_delta: float) -> void:
 		InFight = false
 		EneHp = 999
 		print(PlrExp)
-		timer.start(timer.time_left+1.5)
+		timer.start(timer.time_left+(1.5 + PlrLvl/10))
 		
 	if PlrExp >= PlrExpGoal:
 		PlrExp = PlrExp - PlrExpGoal
@@ -45,13 +45,22 @@ func _process(_delta: float) -> void:
 	progress_bar.value = PlrExp
 
 func _on_character_body_2d_enemy_encounter() -> void:
-	Enemy = "Basic"
+	var RandEne = randi_range(0,Globals.EnemyTable.size()-1)
+	match RandEne:
+		0: RandEne = "Basic"
+		1: RandEne = "Skeleton"
+	Enemy = RandEne
 	var EneData = Globals.EnemyTable.get(Enemy)
 	EneHp = EneData[0]
+	Globals.Attack1 = Globals.AttackTable.keys().pick_random()
+	Globals.Attack2 = Globals.AttackTable.keys().pick_random()
+	Globals.Attack3 = Globals.AttackTable.keys().pick_random()
+	Globals.Attack4 = Globals.AttackTable.keys().pick_random()
 	add_child(load(Fight).instantiate())
 	FightScreen = $FightScreen
 	FightScreen.position = Vector2(80,72)
 	InFight = true
+	print(Enemy)
 	
 func RunAttack(AttName:String):
 	if InCooldown == false:

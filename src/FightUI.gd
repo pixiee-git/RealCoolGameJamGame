@@ -5,6 +5,7 @@ extends Control
 @onready var plr_health: ProgressBar = $Panel/MarginContainer/VBoxContainer/HBoxContainer3/PlrHealth
 func _ready() -> void:
 	ene_health.max_value = Round.EneHp
+
 func _process(_delta: float) -> void:
 	if Round.InCooldown == true:
 		label.text = "Missed! In cooldown"
