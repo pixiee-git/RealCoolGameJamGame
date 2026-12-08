@@ -124,6 +124,10 @@ grow_horizontal = 2
 theme_override_fonts/font = ExtResource("4_88e4j")
 text = "Time left"
 
+[node name="EneAttackTimer" type="Timer" parent="." unique_id=669943872]
+wait_time = 0.5
+
 [connection signal="EnemyEncounter" from="CharacterBody2D" to="." method="_on_character_body_2d_enemy_encounter"]
 [connection signal="timeout" from="CharacterBody2D/EncounterTimer" to="CharacterBody2D" method="_on_encounter_timer_timeout"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="EneAttackTimer" to="." method="_on_ene_attack_timer_timeout"]

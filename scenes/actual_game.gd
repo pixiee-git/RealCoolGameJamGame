@@ -6,6 +6,8 @@ var EneHp = 100
 var InCooldown = false
 var FightScreen:Control
 var Enemy = "Basic"
+var PlrHp = 100
+var PlrMaxHp = 100
 var PlrExp = 0
 var PlrLvl = 1
 var PlrExpGoal = (PlrLvl+1)*100
@@ -14,6 +16,7 @@ var PlrExpGoal = (PlrLvl+1)*100
 @onready var progress_bar: ProgressBar = $PanelContainer/MarginContainer/HBoxContainer/ProgressBar
 @onready var time_progress: ProgressBar = $PanelContainer2/MarginContainer/TimeProgress
 @onready var timer: Timer = $Timer
+@onready var ene_attack_timer: Timer = $EneAttackTimer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -26,6 +29,7 @@ func _process(_delta: float) -> void:
 	if InFight == true:
 		InCooldown = !miss_cooldown.is_stopped()
 	if EneHp <= 0:
+		ene_attack_timer.stop()
 		var EneData = Globals.EnemyTable.get(Enemy)
 		PlrExp += roundi(EneData[1]*50)/randf_range(2.0,2.99)
 		FightScreen.queue_free()
@@ -38,7 +42,9 @@ func _process(_delta: float) -> void:
 		PlrExp = PlrExp - PlrExpGoal
 		PlrLvl += 1
 		PlrExpGoal = (PlrLvl+1)*100
-		print(PlrLvl)
+		PlrMaxHp = roundi(100 + 10 + PlrLvl * 1.45)
+		PlrHp = PlrMaxHp
+		#print(PlrLvl)
 		
 	LvlLabel.text = "Lvl: "+ str(PlrLvl)
 	progress_bar.max_value = PlrExpGoal
@@ -60,6 +66,7 @@ func _on_character_body_2d_enemy_encounter() -> void:
 	FightScreen = $FightScreen
 	FightScreen.position = Vector2(80,72)
 	InFight = true
+	ene_attack_timer.start()
 	print(Enemy)
 	
 func RunAttack(AttName:String):
@@ -82,6 +89,26 @@ func RunAttack(AttName:String):
 	else:
 		print("in cooldown")
 
-
+func RunEnemyAttack():
+	var AttackToUse = Globals.EnemyTable.get(Enemy)[randi_range(2,5)]
+	var Attack = Globals.AttackTable.get(AttackToUse)
+	var AttChance = randi_range(0,100)
+	if AttChance <= Attack[1]:
+		#print("Player used ",AttName,". did ",Attack[0], " damage")
+		var CritChance = randi_range(0,20)
+		if CritChance != 20:
+			PlrHp -= Attack[0]/(1+PlrLvl/10)
+			#FightScreen.AttackFeedback(Attack[0],false,Attack[2])
+			print(PlrHp)
+		else:
+			PlrHp -= (Attack[0]*2)/(1+PlrLvl/10)
+			print(PlrHp)
+			#FightScreen.AttackFeedback(Attack[0]*2,true,Attack[2])
+	#else:
+		#miss_cooldown.start()
 func _on_timer_timeout() -> void:
 	print("END")
+
+
+func _on_ene_attack_timer_timeout() -> void:
+	RunEnemyAttack()

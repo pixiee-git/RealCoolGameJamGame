@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dkfb4ttawlorr"]
 
 [ext_resource type="Script" uid="uid://frxm1e8yrog4" path="res://src/plr.gd" id="1_4e5l3"]
-[ext_resource type="Texture2D" uid="uid://bsam52b8ww0si" path="res://icon.svg" id="1_cr7cx"]
+[ext_resource type="Texture2D" uid="uid://805g8ywnqn8x" path="res://assets/TestEnemy.png" id="2_cjvkk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m7vrq"]
 size = Vector2(16, 16)
@@ -10,8 +10,7 @@ size = Vector2(16, 16)
 script = ExtResource("1_4e5l3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1517941773]
-scale = Vector2(0.125, 0.125)
-texture = ExtResource("1_cr7cx")
+texture = ExtResource("2_cjvkk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1703792527]
 shape = SubResource("RectangleShape2D_m7vrq")
