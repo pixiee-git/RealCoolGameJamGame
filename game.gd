@@ -1,12 +1,15 @@
 extends Node2D
+class_name Game
 @onready var PalSwap: ColorRect = $ColorRect
-var Pallete = 1
+var Pallete = 0
 var Title = preload("res://scenes/Title.tscn")
 var Round = preload("res://scenes/ActualGame.tscn")
 var Death = load("res://scenes/Death.tscn")
 
 func _ready() -> void:
-	add_child(Round.instantiate())
+	add_child(Title.instantiate())
+	var TitleInstance = $Title
+	TitleInstance.position = Vector2(80,0)
 	#print(PalSwap.get_material().get_shader_parameter("TintCol1"))
 func _process(_delta: float) -> void:
 	match  Pallete:

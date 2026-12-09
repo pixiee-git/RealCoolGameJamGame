@@ -77,13 +77,13 @@ func RunAttack(AttName:String):
 			#print("Player used ",AttName,". did ",Attack[0], " damage")
 			var CritChance = randi_range(0,20)
 			if CritChance != 20:
-				EneHp -= Attack[0]
-				print("Player used ",AttName,". did ",Attack[0], " damage")
-				FightScreen.AttackFeedback(Attack[0],false,Attack[2])
+				EneHp -= Attack[0]*(1+PlrLvl/10)
+				print("Player used ",AttName,". did ",(Attack[0]*(1+PlrLvl/10)), " damage")
+				FightScreen.AttackFeedback((Attack[0]*(1+PlrLvl/10)),false,Attack[2])
 			else:
-				EneHp -= Attack[0]*2
-				print("Player used a crit ",AttName,". did ",Attack[0]*2, " damage")
-				FightScreen.AttackFeedback(Attack[0]*2,true,Attack[2])
+				EneHp -= (Attack[0]*(1+PlrLvl/10))*2
+				print("Player used a crit ",AttName,". did ",(Attack[0]*(1+PlrLvl/10))*2, " damage")
+				FightScreen.AttackFeedback((Attack[0]*(1+PlrLvl/10))*2,true,Attack[2])
 		else:
 			miss_cooldown.start()
 	else:
@@ -93,19 +93,25 @@ func RunEnemyAttack():
 	var AttackToUse = Globals.EnemyTable.get(Enemy)[randi_range(2,5)]
 	var Attack = Globals.AttackTable.get(AttackToUse)
 	var AttChance = randi_range(0,100)
-	if AttChance <= Attack[1]:
-		#print("Player used ",AttName,". did ",Attack[0], " damage")
-		var CritChance = randi_range(0,20)
-		if CritChance != 20:
-			PlrHp -= Attack[0]/(1+PlrLvl/10)
-			#FightScreen.AttackFeedback(Attack[0],false,Attack[2])
-			print(PlrHp)
-		else:
-			PlrHp -= (Attack[0]*2)/(1+PlrLvl/10)
-			print(PlrHp)
+	if Attack[2] == "neutral":
+		if AttChance <= Attack[1]:
+			#print("Player used ",AttName,". did ",Attack[0], " damage")
+			var CritChance = randi_range(0,20)
+			if CritChance != 20:
+				PlrHp -= Attack[0]/(1+PlrLvl/10)
+				#FightScreen.AttackFeedback(Attack[0],false,Attack[2])
+				print(PlrHp)
+			else:
+				PlrHp -= (Attack[0]*2)/(1+PlrLvl/10)
+				print(PlrHp)
 			#FightScreen.AttackFeedback(Attack[0]*2,true,Attack[2])
-	#else:
-		#miss_cooldown.start()
+		else:
+			pass
+	elif Attack[2] == "run":
+		ene_attack_timer.stop()
+		FightScreen.queue_free()
+		InFight = false
+		EneHp = 999
 func _on_timer_timeout() -> void:
 	print("END")
 
