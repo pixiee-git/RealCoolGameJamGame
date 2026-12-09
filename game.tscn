@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c5m1r126s82tu"]
 
-[ext_resource type="PackedScene" uid="uid://dvoggf0dv7ycg" path="res://scenes/ActualGame.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://dcag6jbfbac1a" path="res://game.gd" id="1_e2o6t"]
 [ext_resource type="Shader" uid="uid://dh0mlwtmwxhpd" path="res://Tint.gdshader" id="2_e2o6t"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m7vrq"]
@@ -15,10 +15,10 @@ shader_parameter/RefCol3 = Color(0.25882354, 0.25882354, 0.25882354, 1)
 shader_parameter/RefCol4 = Color(0, 0, 0, 1)
 
 [node name="Game" type="Node2D" unique_id=225212451]
-
-[node name="Round" parent="." unique_id=196062809 instance=ExtResource("1_80nbo")]
+script = ExtResource("1_e2o6t")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=820390050]
+z_index = 100
 material = SubResource("ShaderMaterial_m7vrq")
 offset_right = 160.0
 offset_bottom = 144.0
