@@ -4,13 +4,14 @@ class_name round
 var InFight = false
 var EneHp = 100
 var InCooldown = false
-var FightScreen:Control
+var fightScreen:Control
 var Enemy = "Basic"
 var PlrHp = 100
 var PlrMaxHp = 100
 var PlrExp = 0
 var PlrLvl = 1
 var PlrExpGoal = (PlrLvl+1)*100
+var MaxEneRange = 0
 @onready var miss_cooldown: Timer = $MissCoolDown
 @onready var LvlLabel: Label = $PanelContainer/MarginContainer/HBoxContainer/Label
 @onready var progress_bar: ProgressBar = $PanelContainer/MarginContainer/HBoxContainer/ProgressBar
@@ -31,11 +32,11 @@ func _process(_delta: float) -> void:
 	if EneHp <= 0:
 		ene_attack_timer.stop()
 		var EneData = Globals.EnemyTable.get(Enemy)
-		PlrExp += roundi(EneData[1]*50)/randf_range(2.0,2.99)
-		FightScreen.queue_free()
+		PlrExp += (roundi(EneData[1]*50)/randf_range(2.0,2.99))*Globals.EnemyTable.get(Enemy)[6]
+		fightScreen.queue_free()
 		InFight = false
 		EneHp = 999
-		print(PlrExp)
+		#print(PlrExp)
 		timer.start(timer.time_left+(1.5 + PlrLvl/10))
 		
 	if PlrExp >= PlrExpGoal:
@@ -51,10 +52,19 @@ func _process(_delta: float) -> void:
 	progress_bar.value = PlrExp
 
 func _on_character_body_2d_enemy_encounter() -> void:
-	var RandEne = randi_range(0,Globals.EnemyTable.size()-1)
+	match PlrLvl:
+		1: MaxEneRange = 0
+		3: MaxEneRange = 1
+		5: MaxEneRange = 2
+		10: MaxEneRange = 3
+		20: MaxEneRange = 4
+	var RandEne = randi_range(0,MaxEneRange)
 	match RandEne:
 		0: RandEne = "Basic"
 		1: RandEne = "Skeleton"
+		2: RandEne = "Fishy"
+		3: RandEne = "Rubbish"
+		4: RandEne = "Shark"
 	Enemy = RandEne
 	var EneData = Globals.EnemyTable.get(Enemy)
 	EneHp = EneData[0]
@@ -63,8 +73,8 @@ func _on_character_body_2d_enemy_encounter() -> void:
 	Globals.Attack3 = Globals.AttackTable.keys().pick_random()
 	Globals.Attack4 = Globals.AttackTable.keys().pick_random()
 	add_child(load(Fight).instantiate())
-	FightScreen = $FightScreen
-	FightScreen.position = Vector2(80,72)
+	fightScreen = $FightScreen
+	fightScreen.position = Vector2(80,72)
 	InFight = true
 	ene_attack_timer.start()
 	print(Enemy)
@@ -79,11 +89,11 @@ func RunAttack(AttName:String):
 			if CritChance != 20:
 				EneHp -= Attack[0]*(1+PlrLvl/10)
 				print("Player used ",AttName,". did ",(Attack[0]*(1+PlrLvl/10)), " damage")
-				FightScreen.AttackFeedback((Attack[0]*(1+PlrLvl/10)),false,Attack[2])
+				fightScreen.AttackFeedback((Attack[0]*(1+PlrLvl/10)),false,Attack[2])
 			else:
 				EneHp -= (Attack[0]*(1+PlrLvl/10))*2
 				print("Player used a crit ",AttName,". did ",(Attack[0]*(1+PlrLvl/10))*2, " damage")
-				FightScreen.AttackFeedback((Attack[0]*(1+PlrLvl/10))*2,true,Attack[2])
+				fightScreen.AttackFeedback((Attack[0]*(1+PlrLvl/10))*2,true,Attack[2])
 		else:
 			miss_cooldown.start()
 	else:
@@ -99,17 +109,17 @@ func RunEnemyAttack():
 			var CritChance = randi_range(0,20)
 			if CritChance != 20:
 				PlrHp -= Attack[0]/(1+PlrLvl/10)
-				#FightScreen.AttackFeedback(Attack[0],false,Attack[2])
+				#fightScreen.AttackFeedback(Attack[0],false,Attack[2])
 				print(PlrHp)
 			else:
 				PlrHp -= (Attack[0]*2)/(1+PlrLvl/10)
 				print(PlrHp)
-			#FightScreen.AttackFeedback(Attack[0]*2,true,Attack[2])
+			#fightScreen.AttackFeedback(Attack[0]*2,true,Attack[2])
 		else:
 			pass
 	elif Attack[2] == "run":
 		ene_attack_timer.stop()
-		FightScreen.queue_free()
+		fightScreen.queue_free()
 		InFight = false
 		EneHp = 999
 func _on_timer_timeout() -> void:
