@@ -52,6 +52,8 @@ func _process(_delta: float) -> void:
 	progress_bar.value = PlrExp
 
 func _on_character_body_2d_enemy_encounter() -> void:
+	if PlrHp < PlrMaxHp/2:
+		PlrHp = PlrMaxHp/2
 	match PlrLvl:
 		1: MaxEneRange = 0
 		3: MaxEneRange = 1
@@ -84,6 +86,8 @@ func RunAttack(AttName:String):
 		var Attack = Globals.AttackTable.get(AttName)
 		var AttChance = randi_range(0,100)
 		if AttChance <= Attack[1]:
+			if AttName == "Nuke":
+				add_child(load("res://scenes/explosion.tscn").instantiate())
 			#print("Player used ",AttName,". did ",Attack[0], " damage")
 			var CritChance = randi_range(0,20)
 			if CritChance != 20:
