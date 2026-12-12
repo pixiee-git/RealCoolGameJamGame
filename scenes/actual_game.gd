@@ -39,6 +39,10 @@ func _process(_delta: float) -> void:
 		#print(PlrExp)
 		timer.start(timer.time_left+(1.5 + PlrLvl/10))
 		
+		
+	if PlrHp <= 0:
+		Globals.game.add_child(load("res://scenes/Death.tscn").instantiate())
+		queue_free()
 	if PlrExp >= PlrExpGoal:
 		PlrExp = PlrExp - PlrExpGoal
 		PlrLvl += 1

@@ -7,10 +7,13 @@ var Round = preload("res://scenes/ActualGame.tscn")
 var Death = load("res://scenes/Death.tscn")
 
 func _ready() -> void:
+	CreateTitle()
+	#print(PalSwap.get_material().get_shader_parameter("TintCol1"))
+	
+func CreateTitle():
 	add_child(Title.instantiate())
 	var TitleInstance = $Title
 	TitleInstance.position = Vector2(80,0)
-	#print(PalSwap.get_material().get_shader_parameter("TintCol1"))
 func _process(_delta: float) -> void:
 	match  Pallete:
 		0:

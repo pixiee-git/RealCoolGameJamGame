@@ -7,5 +7,15 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
+
+
+func _on_button_button_down() -> void:
+	Globals.game.add_child(Globals.game.Round.instantiate())
+	queue_free()
+
+
+func _on_button_2_button_down() -> void:
+	Globals.game.CreateTitle()
+	queue_free()

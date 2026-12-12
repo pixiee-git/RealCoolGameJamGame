@@ -1,4 +1,5 @@
 extends Node
+@onready var game:Game = $"../Game"
 var Attack1 = "Punch"
 var Attack2 = "Nuke"
 var Attack3 = "None"
