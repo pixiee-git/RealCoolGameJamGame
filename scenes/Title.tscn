@@ -74,8 +74,9 @@ script = ExtResource("1_aa56r")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2057100637]
 sprite_frames = SubResource("SpriteFrames_af2l1")
-frame_progress = 0.6732691
+frame_progress = 0.8093206
 centered = false
+offset = Vector2(-80, 0)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=373011889]
 layout_mode = 1
@@ -108,5 +109,15 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_m7vrq")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_xm3km")
 theme_override_styles/hover = SubResource("StyleBoxTexture_6yew6")
 text = "Start"
+
+[node name="Label3" type="Label" parent="VBoxContainer" unique_id=1033076626]
+custom_maximum_size = Vector2(-1, 160)
+layout_mode = 2
+offset_transform_position_ratio = Vector2(0, -0.4)
+offset_transform_scale = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("1_iyajp")
+text = "(select options with mouse
+move with arrows or WASD)"
+horizontal_alignment = 1
 
 [connection signal="button_down" from="VBoxContainer/StartBtn" to="." method="_on_start_btn_button_down"]
