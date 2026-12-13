@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dkfb4ttawlorr"]
 
 [ext_resource type="Script" uid="uid://frxm1e8yrog4" path="res://src/plr.gd" id="1_4e5l3"]
-[ext_resource type="Texture2D" uid="uid://805g8ywnqn8x" path="res://assets/TestEnemy.png" id="2_cjvkk"]
+[ext_resource type="Texture2D" uid="uid://bsp6lfu5a3gbv" path="res://assets/PlrOverworld.png" id="2_cjvkk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m7vrq"]
 size = Vector2(16, 16)

@@ -6,6 +6,9 @@
 [ext_resource type="FontFile" uid="uid://buolys5558pcj" path="res://assets/Axolotl.ttf" id="4_88e4j"]
 [ext_resource type="Texture2D" uid="uid://pt45q6iy4qbe" path="res://assets/ditherTrans.png" id="5_srg8v"]
 [ext_resource type="Script" uid="uid://cd25ioilvsrgi" path="res://scenes/camera_2d.gd" id="6_fiiq4"]
+[ext_resource type="AudioStream" uid="uid://blhey000my0vl" path="res://assets/sfx/explosion.wav" id="7_kloe4"]
+[ext_resource type="AudioStream" uid="uid://dtvwmihjx526c" path="res://assets/sfx/hurt.wav" id="8_kloe4"]
+[ext_resource type="AudioStream" uid="uid://c7r7d4uphhaa3" path="res://assets/sfx/EneDead.wav" id="9_3cchy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fiiq4"]
 texture = ExtResource("1_x65ll")
@@ -136,6 +139,15 @@ wait_time = 0.5
 [node name="Camera2D" type="Camera2D" parent="." unique_id=545065651]
 offset = Vector2(80, 72)
 script = ExtResource("6_fiiq4")
+
+[node name="Explosion" type="AudioStreamPlayer" parent="." unique_id=2051541856]
+stream = ExtResource("7_kloe4")
+
+[node name="PlrHurt" type="AudioStreamPlayer" parent="." unique_id=1059591696]
+stream = ExtResource("8_kloe4")
+
+[node name="EneDead" type="AudioStreamPlayer" parent="." unique_id=1385791770]
+stream = ExtResource("9_3cchy")
 
 [connection signal="EnemyEncounter" from="Plr" to="." method="_on_character_body_2d_enemy_encounter"]
 [connection signal="timeout" from="Plr/EncounterTimer" to="Plr" method="_on_encounter_timer_timeout"]

@@ -4,7 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://llfbv0tij5bd" path="res://assets/Tileset.png" id="2_76lpm"]
 [ext_resource type="FontFile" uid="uid://buolys5558pcj" path="res://assets/Axolotl.ttf" id="4_6f41i"]
 [ext_resource type="Texture2D" uid="uid://pt45q6iy4qbe" path="res://assets/ditherTrans.png" id="5_5qlls"]
-[ext_resource type="Texture2D" uid="uid://805g8ywnqn8x" path="res://assets/TestEnemy.png" id="5_76lpm"]
+[ext_resource type="Texture2D" uid="uid://bsp6lfu5a3gbv" path="res://assets/PlrOverworld.png" id="5_76lpm"]
+[ext_resource type="AudioStream" uid="uid://c2g3i2k03iuht" path="res://assets/sfx/warn.ogg" id="6_5stde"]
 [ext_resource type="Texture2D" uid="uid://jaytdp2h4sx0" path="res://assets/ditherDark.png" id="6_76lpm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_76lpm"]
@@ -122,10 +123,10 @@ tracks/1/path = NodePath("Panel:offset_transform_position_ratio")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(1, 1.2, 1.2666667),
-"transitions": PackedFloat32Array(-2, 1, 1),
+"times": PackedFloat32Array(0, 1, 1.2, 1.2666667),
+"transitions": PackedFloat32Array(1, -2, 1, 1),
 "update": 0,
-"values": [Vector2(0, -1.2), Vector2(0, 0.1), Vector2(0, 0)]
+"values": [Vector2(0, -2), Vector2(0, -2), Vector2(0, 0.1), Vector2(0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5stde"]
@@ -142,6 +143,30 @@ texture_margin_right = 1.0
 texture_margin_bottom = 1.0
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_76lpm"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5stde"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6f41i"]
+bg_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
 
 [node name="RoundEnd" type="Node2D" unique_id=196062809]
 script = ExtResource("1_3hoxs")
@@ -233,6 +258,7 @@ libraries/ = SubResource("AnimationLibrary_5vrat")
 texture = ExtResource("5_76lpm")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=832392828]
+stream = ExtResource("6_5stde")
 
 [node name="Anim" type="AnimationPlayer" parent="." unique_id=1332178580]
 unique_name_in_owner = true
@@ -252,9 +278,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 8.0
-offset_top = 8.0
+offset_top = 45.500023
 offset_right = 152.0
-offset_bottom = 133.0
+offset_bottom = 95.50002
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
@@ -266,6 +292,33 @@ layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 7
 theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=942491204]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=396030521]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_6f41i")
+text = "Level reached: 9999999"
+
+[node name="Attack1" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=490070971]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 61)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 0
+theme_override_constants/h_separation = 0
+theme_override_constants/line_spacing = -4
+theme_override_fonts/font = ExtResource("4_6f41i")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_76lpm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5stde")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6f41i")
+text = "Back to title"
 
 [connection signal="timeout" from="EneAttackTimer" to="." method="_on_ene_attack_timer_timeout"]
+[connection signal="button_down" from="Panel/MarginContainer/VBoxContainer/Attack1" to="." method="_on_attack_1_button_down"]

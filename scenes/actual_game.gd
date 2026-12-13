@@ -20,6 +20,9 @@ var MaxEneRange = 0
 @onready var time_progress: ProgressBar = $PanelContainer2/MarginContainer/TimeProgress
 @onready var timer: Timer = $Timer
 @onready var ene_attack_timer: Timer = $EneAttackTimer
+@onready var explosion: AudioStreamPlayer = $Explosion
+@onready var plr_hurt: AudioStreamPlayer = $PlrHurt
+@onready var ene_dead: AudioStreamPlayer = $EneDead
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,6 +35,7 @@ func _process(_delta: float) -> void:
 	if InFight == true:
 		InCooldown = !miss_cooldown.is_stopped()
 	if EneHp <= 0:
+		ene_dead.play()
 		ene_attack_timer.stop()
 		var EneData = Globals.EnemyTable.get(Enemy)
 		PlrExp += (roundi(EneData[1]*50)/randf_range(2.0,2.99))*Globals.EnemyTable.get(Enemy)[6]
@@ -116,6 +120,7 @@ func RunAttack(AttName:String):
 				ene_attack_timer.start()
 				if AttName == "Nuke":
 					add_child(load("res://scenes/explosion.tscn").instantiate())
+					explosion.play()
 				#print("Player used ",AttName,". did ",Attack[0], " damage")
 				var CritChance = randi_range(0,20)
 				if CritChance != 20:
@@ -146,7 +151,11 @@ func RunEnemyAttack():
 	print(Attack[2])
 	if Attack[2] == "neutral":
 		if AttChance <= Attack[1]:
+			plr_hurt.play()
 			#print("Player used ",AttName,". did ",Attack[0], " damage")
+			if AttackToUse == "Nuke":
+				add_child(load("res://scenes/explosion.tscn").instantiate())
+				explosion.play()
 			var CritChance = randi_range(0,20)
 			if CritChance != 20:
 				PlrHp -= Attack[0]/(1+PlrLvl/10)
