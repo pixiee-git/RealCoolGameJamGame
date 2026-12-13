@@ -10,7 +10,8 @@ var PlrHp = 100
 var PlrMaxHp = 100
 var PlrExp = 0
 var PlrLvl = 1
-var PlrExpGoal = (PlrLvl+1)*100
+var PlrExpGoalMult = 10
+var PlrExpGoal = (PlrLvl+1)*PlrExpGoalMult
 var MaxEneRange = 0
 @onready var miss_cooldown: Timer = $MissCoolDown
 @onready var LvlLabel: Label = $PanelContainer/MarginContainer/HBoxContainer/Label
@@ -36,17 +37,28 @@ func _process(_delta: float) -> void:
 		fightScreen.queue_free()
 		InFight = false
 		EneHp = 999
-		#print(PlrExp)
-		timer.start(timer.time_left+(1.5 + PlrLvl/10))
-		
+		print(timer.time_left)
+		if PlrLvl < 50:
+			if timer.time_left > timer.wait_time:
+				timer.start(timer.time_left)
+			else:
+				timer.start(timer.time_left+(1.5 + PlrLvl/10))
+		else:
+			timer.start(timer.time_left)
 		
 	if PlrHp <= 0:
 		Globals.game.add_child(load("res://scenes/Death.tscn").instantiate())
 		queue_free()
 	if PlrExp >= PlrExpGoal:
+		match PlrLvl:
+			1: PlrExpGoalMult = 5
+			10: PlrExpGoalMult = 2.5
+			20: PlrExpGoalMult = 1
+			40: PlrExpGoalMult = 0.5
+			80: PlrExpGoalMult = 0.25
 		PlrExp = PlrExp - PlrExpGoal
 		PlrLvl += 1
-		PlrExpGoal = (PlrLvl+1)*100
+		PlrExpGoal = (PlrLvl+1)*PlrExpGoalMult
 		PlrMaxHp = roundi(100 + 10 + PlrLvl * 1.45)
 		PlrHp = PlrMaxHp
 		#print(PlrLvl)
@@ -68,9 +80,9 @@ func _on_character_body_2d_enemy_encounter() -> void:
 	match RandEne:
 		0: RandEne = "Basic"
 		1: RandEne = "Skeleton"
-		2: RandEne = "Fishy"
+		2: RandEne = "Fishy :)"
 		3: RandEne = "Rubbish"
-		4: RandEne = "Shark"
+		4: RandEne = "Shark >:("
 	Enemy = RandEne
 	var EneData = Globals.EnemyTable.get(Enemy)
 	EneHp = EneData[0]
@@ -89,21 +101,28 @@ func RunAttack(AttName:String):
 	if InCooldown == false:
 		var Attack = Globals.AttackTable.get(AttName)
 		var AttChance = randi_range(0,100)
-		if AttChance <= Attack[1]:
-			if AttName == "Nuke":
-				add_child(load("res://scenes/explosion.tscn").instantiate())
-			#print("Player used ",AttName,". did ",Attack[0], " damage")
-			var CritChance = randi_range(0,20)
-			if CritChance != 20:
-				EneHp -= Attack[0]*(1+PlrLvl/10)
-				print("Player used ",AttName,". did ",(Attack[0]*(1+PlrLvl/10)), " damage")
-				fightScreen.AttackFeedback((Attack[0]*(1+PlrLvl/10)),false,Attack[2])
+		if Attack[2] == "neutral":
+			if AttChance <= Attack[1]:
+				ene_attack_timer.start()
+				if AttName == "Nuke":
+					add_child(load("res://scenes/explosion.tscn").instantiate())
+				#print("Player used ",AttName,". did ",Attack[0], " damage")
+				var CritChance = randi_range(0,20)
+				if CritChance != 20:
+					EneHp -= Attack[0]*(1+PlrLvl/10)
+					print("Player used ",AttName,". did ",(Attack[0]*(1+PlrLvl/10)), " damage")
+					fightScreen.AttackFeedback((Attack[0]*(1+PlrLvl/10)),false,Attack[2])
+				else:
+					EneHp -= (Attack[0]*(1+PlrLvl/10))*2
+					print("Player used a crit ",AttName,". did ",(Attack[0]*(1+PlrLvl/10))*2, " damage")
+					fightScreen.AttackFeedback((Attack[0]*(1+PlrLvl/10))*2,true,Attack[2])
 			else:
-				EneHp -= (Attack[0]*(1+PlrLvl/10))*2
-				print("Player used a crit ",AttName,". did ",(Attack[0]*(1+PlrLvl/10))*2, " damage")
-				fightScreen.AttackFeedback((Attack[0]*(1+PlrLvl/10))*2,true,Attack[2])
-		else:
-			miss_cooldown.start()
+				miss_cooldown.start()
+		elif Attack[2] == "run":
+			ene_attack_timer.stop()
+			fightScreen.queue_free()
+			InFight = false
+			EneHp = 999
 	else:
 		print("in cooldown")
 
@@ -111,6 +130,7 @@ func RunEnemyAttack():
 	var AttackToUse = Globals.EnemyTable.get(Enemy)[randi_range(2,5)]
 	var Attack = Globals.AttackTable.get(AttackToUse)
 	var AttChance = randi_range(0,100)
+	print(Attack[2])
 	if Attack[2] == "neutral":
 		if AttChance <= Attack[1]:
 			#print("Player used ",AttName,". did ",Attack[0], " damage")
