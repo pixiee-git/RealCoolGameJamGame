@@ -1,5 +1,5 @@
 extends Button
-@onready var round: round = $"../../../../../.."
+@onready var Round: round = $"../../../../../.."
 @onready var anim: AnimationPlayer = %Anim
 
 
@@ -21,12 +21,8 @@ func _process(_delta: float) -> void:
 
 func _on_pressed() -> void:
 	match name:
-		"Attack1": round.RunAttack(Globals.Attack1)
-		"Attack2": round.RunAttack(Globals.Attack2)
-		"Attack3": round.RunAttack(Globals.Attack3)
-		"Attack4": round.RunAttack(Globals.Attack4)
-	if anim.is_playing():
-		anim.reset_section()
-	else:
-		anim.play("PlrAttack")
+		"Attack1": Round.RunAttack(Globals.Attack1)
+		"Attack2": Round.RunAttack(Globals.Attack2)
+		"Attack3": Round.RunAttack(Globals.Attack3)
+		"Attack4": Round.RunAttack(Globals.Attack4)
 	#i'm actually suprised this just worked first try

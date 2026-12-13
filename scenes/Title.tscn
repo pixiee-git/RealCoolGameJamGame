@@ -3,8 +3,38 @@
 [ext_resource type="Script" uid="uid://ddgksrkxalwry" path="res://src/title.gd" id="1_aa56r"]
 [ext_resource type="FontFile" uid="uid://buolys5558pcj" path="res://assets/Axolotl.ttf" id="1_iyajp"]
 [ext_resource type="Texture2D" uid="uid://bq51uv0do0dtx" path="res://assets/buttonTexture1.png" id="2_aa56r"]
+[ext_resource type="Texture2D" uid="uid://c2miltrpvkor" path="res://assets/TitleAnim.png" id="2_agd63"]
 [ext_resource type="Texture2D" uid="uid://bem0djrwct5jy" path="res://assets/buttonTexture3.png" id="3_agd63"]
 [ext_resource type="Texture2D" uid="uid://cwaw0282anu5s" path="res://assets/buttonTexture2.png" id="4_mh4yb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh4yb"]
+atlas = ExtResource("2_agd63")
+region = Rect2(0, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wq2ky"]
+atlas = ExtResource("2_agd63")
+region = Rect2(160, 0, 160, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uth7j"]
+atlas = ExtResource("2_agd63")
+region = Rect2(320, 0, 160, 144)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_af2l1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh4yb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wq2ky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uth7j")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m7vrq"]
 texture = ExtResource("2_aa56r")
@@ -42,6 +72,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_aa56r")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2057100637]
+sprite_frames = SubResource("SpriteFrames_af2l1")
+frame_progress = 0.6732691
+centered = false
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=373011889]
 layout_mode = 1
 anchors_preset = 5
@@ -59,7 +94,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_iyajp")
 theme_override_font_sizes/font_size = 32
-text = "Cool gaem :3"
+text = "Generic grindfest"
 horizontal_alignment = 1
 
 [node name="StartBtn" type="Button" parent="VBoxContainer" unique_id=209003274]
@@ -73,17 +108,5 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_m7vrq")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_xm3km")
 theme_override_styles/hover = SubResource("StyleBoxTexture_6yew6")
 text = "Start"
-
-[node name="HelpBtn" type="Button" parent="VBoxContainer" unique_id=2051281144]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
-theme_override_colors/font_hover_color = Color(0.4509804, 0.4509804, 0.4509804, 1)
-theme_override_fonts/font = ExtResource("1_iyajp")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxTexture_m7vrq")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_xm3km")
-theme_override_styles/hover = SubResource("StyleBoxTexture_6yew6")
-text = "How to play"
 
 [connection signal="button_down" from="VBoxContainer/StartBtn" to="." method="_on_start_btn_button_down"]

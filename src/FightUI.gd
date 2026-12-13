@@ -6,6 +6,7 @@ class_name  FightScreen
 @onready var ene_health: ProgressBar = $Panel/MarginContainer/VBoxContainer/HBoxContainer3/EneHealth
 @onready var plr_health: ProgressBar = $Panel/MarginContainer/VBoxContainer/HBoxContainer3/PlrHealth
 @onready var EneName: Label = $Panel/MarginContainer/VBoxContainer/HBoxContainer2/Label2
+@onready var anim: AnimationPlayer = %Anim
 func _ready() -> void:
 	ene_health.max_value = Round.EneHp
 	plr_health.max_value = Round.PlrMaxHp

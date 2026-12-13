@@ -112,6 +112,7 @@ func RunAttack(AttName:String):
 		var AttChance = randi_range(0,100)
 		if Attack[2] == "neutral":
 			if AttChance <= Attack[1]:
+				fightScreen.anim.play("PlrAttack")
 				ene_attack_timer.start()
 				if AttName == "Nuke":
 					add_child(load("res://scenes/explosion.tscn").instantiate())
