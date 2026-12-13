@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dkfb4ttawlorr" path="res://scenes/plr.tscn" id="2_5g2wo"]
 [ext_resource type="FontFile" uid="uid://buolys5558pcj" path="res://assets/Axolotl.ttf" id="4_88e4j"]
 [ext_resource type="Texture2D" uid="uid://pt45q6iy4qbe" path="res://assets/ditherTrans.png" id="5_srg8v"]
+[ext_resource type="Script" uid="uid://cd25ioilvsrgi" path="res://scenes/camera_2d.gd" id="6_fiiq4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gaup3"]
 texture = ExtResource("1_x65ll")
@@ -15,18 +16,18 @@ texture = ExtResource("1_x65ll")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_gaup3")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m7vrq"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srg8v"]
 bg_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_46eej"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fiiq4"]
 texture = ExtResource("5_srg8v")
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6yew6"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dafel"]
 bg_color = Color(1, 1, 1, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ste5"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kloe4"]
 bg_color = Color(1, 1, 1, 1)
 
 [node name="Round" type="Node2D" unique_id=196062809]
@@ -34,13 +35,13 @@ script = ExtResource("1_gohed")
 Fight = "uid://b4meatasmymar"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=888882781]
-tile_map_data = PackedByteArray("AAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAAAAAAAAAD//wQAAAAAAAAAAAD//wUAAAAAAAAAAAD//wYAAAAAAAAAAAD//wcAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAQAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_m7vrq")
 
-[node name="CharacterBody2D" parent="." unique_id=1247418777 instance=ExtResource("2_5g2wo")]
+[node name="Plr" parent="." unique_id=1247418777 instance=ExtResource("2_5g2wo")]
 position = Vector2(72, 69)
 
-[node name="EncounterTimer" type="Timer" parent="CharacterBody2D" unique_id=1084463604]
+[node name="EncounterTimer" type="Timer" parent="Plr" unique_id=1084463604]
 wait_time = 0.2
 autostart = true
 
@@ -49,85 +50,90 @@ wait_time = 45.0
 one_shot = true
 autostart = true
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=434739579]
+[node name="MissCoolDown" type="Timer" parent="." unique_id=290880950]
+wait_time = 0.2
+one_shot = true
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=488326463]
+offset_left = -16.0
 offset_top = 128.0
-offset_right = 160.0
+offset_right = 176.0
 offset_bottom = 144.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_m7vrq")
+theme_override_styles/panel = SubResource("StyleBoxFlat_srg8v")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1075323577]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=918268876]
 layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_right = 8
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=229874026]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1286479208]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=2120096885]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1043735723]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_fonts/font = ExtResource("4_88e4j")
 theme_override_font_sizes/font_size = 16
 text = "LV: 1000"
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=355306702]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1433502502]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_fonts/font = ExtResource("4_88e4j")
 theme_override_font_sizes/font_size = 16
 text = "EXP"
 
-[node name="ProgressBar" type="ProgressBar" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=73965706]
+[node name="ProgressBar" type="ProgressBar" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=216024960]
 custom_minimum_size = Vector2(0, 8)
 custom_maximum_size = Vector2(-1, 8)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_styles/background = SubResource("StyleBoxTexture_46eej")
-theme_override_styles/fill = SubResource("StyleBoxFlat_6yew6")
+theme_override_styles/background = SubResource("StyleBoxTexture_fiiq4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_dafel")
 value = 50.0
 show_percentage = false
 
-[node name="MissCoolDown" type="Timer" parent="." unique_id=290880950]
-wait_time = 0.2
-one_shot = true
-
-[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=737728921]
-offset_right = 160.0
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=143215533]
+offset_left = -16.0
+offset_right = 176.0
 offset_bottom = 16.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_m7vrq")
+theme_override_styles/panel = SubResource("StyleBoxFlat_srg8v")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer2" unique_id=1442026361]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer2" unique_id=1265391448]
 layout_mode = 2
-theme_override_constants/margin_left = 8
+theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
+theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 0
 
-[node name="TimeProgress" type="ProgressBar" parent="PanelContainer2/MarginContainer" unique_id=873242730]
+[node name="TimeProgress" type="ProgressBar" parent="PanelContainer2/MarginContainer" unique_id=33281180]
 layout_mode = 2
 size_flags_vertical = 1
-theme_override_styles/background = SubResource("StyleBoxTexture_46eej")
-theme_override_styles/fill = SubResource("StyleBoxFlat_8ste5")
-value = 37.25
+theme_override_styles/background = SubResource("StyleBoxTexture_fiiq4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_kloe4")
 show_percentage = false
 
 [node name="Label" type="Label" parent="." unique_id=7797174]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 58.0
 offset_top = -4.0
-offset_right = 100.0
+offset_right = 160.0
 offset_bottom = 9.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("4_88e4j")
 text = "Time left"
+horizontal_alignment = 1
 
 [node name="EneAttackTimer" type="Timer" parent="." unique_id=669943872]
 wait_time = 0.5
 
-[connection signal="EnemyEncounter" from="CharacterBody2D" to="." method="_on_character_body_2d_enemy_encounter"]
-[connection signal="timeout" from="CharacterBody2D/EncounterTimer" to="CharacterBody2D" method="_on_encounter_timer_timeout"]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=545065651]
+offset = Vector2(80, 72)
+script = ExtResource("6_fiiq4")
+
+[connection signal="EnemyEncounter" from="Plr" to="." method="_on_character_body_2d_enemy_encounter"]
+[connection signal="timeout" from="Plr/EncounterTimer" to="Plr" method="_on_encounter_timer_timeout"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="EneAttackTimer" to="." method="_on_ene_attack_timer_timeout"]

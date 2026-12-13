@@ -17,8 +17,21 @@ func _process(_delta: float) -> void:
 	ene_health.value = Round.EneHp
 	plr_health.value = Round.PlrHp
 		
-func AttackFeedback(dmg:float,Crit:bool,_Type:String):
-	if Crit == false:
-		label.text = "did " + str(roundi(dmg)) + " damage" 
-	else:
-		label.text = "did " + str(roundi(dmg)) + " critical damage" 
+func AttackFeedback(dmg:float,Crit:bool,_Type:String,IsEnemy:bool):
+	if IsEnemy == false:
+		if _Type == "neutral":
+			if Crit == false:
+				label.text = "Did " + str(roundi(dmg)) + " damage" 
+			else:
+				label.text = "Did " + str(roundi(dmg)) + " critical damage" 
+		elif _Type == "heal":
+				label.text = "Healed 75HP"
+	if IsEnemy == true:
+		if _Type == "neutral":
+			if Crit == false:
+				label.text = "Enemy did " + str(roundi(dmg)) + " damage" 
+			else:
+				label.text = "Enemy did " + str(roundi(dmg)) + " critical damage" 
+		elif _Type == "heal":
+				label.text = "Enemy healed 75HP"
+		

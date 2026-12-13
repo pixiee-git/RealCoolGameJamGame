@@ -20,6 +20,8 @@ script = ExtResource("1_e2o6t")
 [node name="ColorRect" type="ColorRect" parent="." unique_id=820390050]
 z_index = 100
 material = SubResource("ShaderMaterial_m7vrq")
-offset_right = 160.0
-offset_bottom = 144.0
+offset_left = -178.0
+offset_top = -117.0
+offset_right = 338.0
+offset_bottom = 261.0
 mouse_filter = 2
