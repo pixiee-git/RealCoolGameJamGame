@@ -76,6 +76,7 @@ func _on_character_body_2d_enemy_encounter() -> void:
 		5: MaxEneRange = 2
 		10: MaxEneRange = 3
 		20: MaxEneRange = 4
+		25: MaxEneRange = 5
 	var RandEne = randi_range(0,MaxEneRange)
 	match RandEne:
 		0: RandEne = "Basic"
@@ -83,6 +84,7 @@ func _on_character_body_2d_enemy_encounter() -> void:
 		2: RandEne = "Fishy :)"
 		3: RandEne = "Rubbish"
 		4: RandEne = "Shark >:("
+		5: RandEne = "Living bomb"
 	Enemy = RandEne
 	var EneData = Globals.EnemyTable.get(Enemy)
 	EneHp = EneData[0]

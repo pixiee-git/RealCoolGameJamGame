@@ -25,5 +25,8 @@ func _on_pressed() -> void:
 		"Attack2": round.RunAttack(Globals.Attack2)
 		"Attack3": round.RunAttack(Globals.Attack3)
 		"Attack4": round.RunAttack(Globals.Attack4)
-	anim.play("PlrAttack")
+	if anim.is_playing():
+		anim.reset_section()
+	else:
+		anim.play("PlrAttack")
 	#i'm actually suprised this just worked first try
